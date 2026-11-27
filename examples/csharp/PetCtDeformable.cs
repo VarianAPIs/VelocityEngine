@@ -56,7 +56,7 @@ namespace Velocity.Examples {
 
             // first move the head into the right general area
             var manualSettings = new ManualRegistrationSettingsStructure();
-            manualSettings.registrationMatrix = new MatrixR44d(1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -8.1947, -275.0845, -394.5001, 1.0);
+            manualSettings.registrationMatrix = new MatrixR44d(1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -4.9760, -273.4696, -390.25003, 1.0);
             orThrow(regOps.performManualAlignmentDICOM(manualSettings));
 
             Console.WriteLine("Running rigid registration ...");
@@ -69,10 +69,10 @@ namespace Velocity.Examples {
             rigidSettings.roiEnd[1] = -410.341;
             rigidSettings.roiEnd[2] = -309.819;
 
-            rigidSettings.primaryStartLevel = -110.02;
-            rigidSettings.primaryEndLevel = 189.974;
-            rigidSettings.secondaryStartLevel =  -125.014;
-            rigidSettings.secondaryEndLevel = 224.998;
+            rigidSettings.primaryStartLevel = -114.98;
+            rigidSettings.primaryEndLevel = 185.02;
+            rigidSettings.secondaryStartLevel = -115.0;
+            rigidSettings.secondaryEndLevel = 185.02;
 
             rigidSettings.preprocessingMethod = PreprocessingFilterMethod.NoFilter;
             rigidSettings.performInitialAutoAlignment = true;
@@ -98,28 +98,28 @@ namespace Velocity.Examples {
             bsplineSettings.roiEnd[1] = -410.341;
             bsplineSettings.roiEnd[2] = -309.819;
 
-            bsplineSettings.primaryStartLevel = -110.02;
-            bsplineSettings.primaryEndLevel = 189.974;
-            bsplineSettings.secondaryStartLevel = -125.014;
-            bsplineSettings.secondaryEndLevel = 224.998;
+            bsplineSettings.primaryStartLevel = -114.98;
+            bsplineSettings.primaryEndLevel = 185.02;
+            bsplineSettings.secondaryStartLevel = -115.0;
+            bsplineSettings.secondaryEndLevel = 185.02;
 
             bsplineSettings.preprocessingMethod = PreprocessingFilterMethod.NoFilter;
-            bsplineSettings.numberOfMultiResolutionLevels = 3; //  # so each List setting should be length 3
-            bsplineSettings.applyBoundaryContinuityConstraints = new BoolList(new bool[] { false, false, false });
-            bsplineSettings.applyTopologicalRegularizer = new BoolList(new bool[] { false, false, false });
+            bsplineSettings.numberOfMultiResolutionLevels = 5; //  # so each List setting should be length 5
+            bsplineSettings.applyBoundaryContinuityConstraints = new BoolList(new bool[] { false, false, false, false, false });
+            bsplineSettings.applyTopologicalRegularizer = new BoolList(new bool[] { false, false, false, false, false });
             var r3dZeroes = new VectorR3d(0.0);
-            bsplineSettings.topologicalRegularizerDistanceLimitingCoefficient = new VectorR3dList(new VectorR3d[] { r3dZeroes, r3dZeroes, r3dZeroes });
-            bsplineSettings.numberOfHistogramBins = new IntList(new int[] { 50, 50, 50 });
-            bsplineSettings.maximumNumberOfIterations = new IntList(new int[] { 30, 30, 30 });
-            bsplineSettings.maximumNumberOfConsecutiveOptimizerAttempts = new IntList(new int[] { 10, 10, 10 });
-            bsplineSettings.metricValuePercentageDifference = new DoubleList(new double[] { 0.0, 0.0, 0.0 });
-            bsplineSettings.minimumStepLength = new DoubleList(new double[] { 0.000001, 0.000001, 0.000001 });
-            bsplineSettings.maximumStepLength = new DoubleList(new double[] { 100.0, 100.0, 100.0 });
-            bsplineSettings.samplesDenominator = new IntList(new int[] { 5, 5, 5 });
-            bsplineSettings.relaxationFactor = new DoubleList(new double[] { 0.9, 0.9, 0.9 });
-            bsplineSettings.gradientMagnitudeTolerance = new DoubleList(Enumerable.Repeat(0.000000000000000000005, 3).ToArray());
-            bsplineSettings.gridCellSize = new VectorR3dList(new VectorR3d[] { new VectorR3d(5.0), new VectorR3d(10.0), new VectorR3d(15.0) });
-            bsplineSettings.gridCellSizeType = new CharList(new char[] { 'n', 'n', 'n' });
+            bsplineSettings.topologicalRegularizerDistanceLimitingCoefficient = new VectorR3dList(new VectorR3d[] { r3dZeroes, r3dZeroes, r3dZeroes, r3dZeroes, r3dZeroes });
+            bsplineSettings.numberOfHistogramBins = new IntList(new int[] { 50, 50, 50, 50, 50 });
+            bsplineSettings.maximumNumberOfIterations = new IntList(new int[] { 70, 70, 70, 70, 70 });
+            bsplineSettings.maximumNumberOfConsecutiveOptimizerAttempts = new IntList(new int[] { 10, 10, 10, 10, 10 });
+            bsplineSettings.metricValuePercentageDifference = new DoubleList(new double[] { 0.0, 0.0, 0.0, 0.0, 0.0 });
+            bsplineSettings.minimumStepLength = new DoubleList(new double[] { 0.000001, 0.000001, 0.000001, 0.000001, 0.000001 });
+            bsplineSettings.maximumStepLength = new DoubleList(new double[] { 100.0, 100.0, 100.0, 100.0, 100.0 });
+            bsplineSettings.samplesDenominator = new IntList(new int[] { 5, 5, 5, 5, 5 });
+            bsplineSettings.relaxationFactor = new DoubleList(new double[] { 0.9, 0.9, 0.9, 0.9, 0.9 });
+            bsplineSettings.gradientMagnitudeTolerance = new DoubleList(Enumerable.Repeat(0.000000000000000000005, 5).ToArray());
+            bsplineSettings.gridCellSize = new VectorR3dList(new VectorR3d[] { new VectorR3d(8.0), new VectorR3d(10.0), new VectorR3d(13.0), new VectorR3d(15.0), new VectorR3d(18.0) });
+            bsplineSettings.gridCellSizeType = new CharList(new char[] { 'n', 'n', 'n', 'n', 'n' });
 
             OrThrow(regOps.performBsplineRegistrationDICOM(bsplineSettings), regOps);
             Console.WriteLine("done");

@@ -11,9 +11,9 @@ system may have unlimited logins using a single script user - however each login
 will consume a license.
 
 ## Non-Clinical Use 
-VelocityEngine has not been tested and validated for
-clinical use on humans. It requires a non-clinical system. VelocityEngine checks
-at login to verify the system is a non-clinical database.
+VelocityEngine has not been tested and validated for clinical use on humans.
+It can only be used with a Velocity system licensed for development (non-clinical) use.
+At login, VelocityEngine verifies that the Velocity license includes the Development option and refuses to log in otherwise.
 
 ## License 
 Copyright 2026 Siemens Healthineers.
